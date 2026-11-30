@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos - CantiON</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #3265a8;
+            color: #fff4c4;
+        }
+
+        header {
+            background-color: #07509a;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: Georgia;
+        }
+
+        .voltar {
+            color: #fff4c4;
+            text-decoration: none;
+            display: block;
+            margin: 20px;
+        }
+
+        .pedido {
+            background-color: #fff4c4;
+            color: #07509a;
+            margin: 20px auto;
+            padding: 18px;
+            width: 80%;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: #ffc400;
+            color: #07509a;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Pedidos Recebidos</h1>
+        <p>CantiON - Área do Administrador</p>
+    </header>
+
+    <a class="voltar" href="administrador.html">← Voltar</a>
+
+    <div class="pedido">
+        <h2>Pedido nº 01</h2>
+        <p><b>Aluno:</b> João</p>
+        <p><b>Produtos:</b> Hambúrguer e Sprite 500 ml</p>
+        <p><b>Total:</b> R$ 13,00</p>
+        <p class="status">Status: Pendente</p>
+        <button onclick="entregar(this)">Marcar como entregue</button>
+    </div>
+
+    <div class="pedido">
+        <h2>Pedido nº 02</h2>
+        <p><b>Aluno:</b> Maria</p>
+        <p><b>Produtos:</b> Mini-pizza e Suco de uva N 500 ml</p>
+        <p><b>Total:</b> R$ 9,50</p>
+        <p class="status">Status: Pendente</p>
+        <button onclick="entregar(this)">Marcar como entregue</button>
+    </div>
+
+    <script>
+        function entregar(botao) {
+            var pedido = botao.parentElement;
+            pedido.querySelector(".status").innerHTML = "Status: Entregue";
+            botao.innerHTML = "Entregue";
+            botao.disabled = true;
+        }
+    </script>
+
+</body>
+</html>
