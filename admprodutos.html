@@ -3,7 +3,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Pedidos - CantiON</title>
+    <title>Produtos - CantiON</title>
 
     <style>
         body {
@@ -19,7 +19,7 @@
             text-align: center;
         }
 
-        h1 {
+        h1, h2 {
             font-family: Georgia;
         }
 
@@ -30,27 +30,32 @@
             margin: 20px;
         }
 
-        .pedido {
+        .conteudo {
+            width: 85%;
+            margin: auto;
+        }
+
+        .produto {
             background-color: #fff4c4;
             color: #07509a;
-            margin: 20px auto;
-            padding: 18px;
-            width: 80%;
-            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
         }
 
         button {
             background-color: #ffc400;
             color: #07509a;
             border: none;
-            padding: 10px 15px;
+            padding: 9px 13px;
+            margin: 4px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
         }
 
-        .status {
-            font-weight: bold;
+        .adicionar {
+            margin-bottom: 20px;
         }
     </style>
 </head>
@@ -58,37 +63,116 @@
 <body>
 
     <header>
-        <h1>Pedidos Recebidos</h1>
+        <h1>Gerenciar Produtos</h1>
         <p>CantiON - Área do Administrador</p>
     </header>
 
     <a class="voltar" href="administrador.html">← Voltar</a>
 
-    <div class="pedido">
-        <h2>Pedido nº 01</h2>
-        <p><b>Aluno:</b> João</p>
-        <p><b>Produtos:</b> Hambúrguer e Sprite 500 ml</p>
-        <p><b>Total:</b> R$ 13,00</p>
-        <p class="status">Status: Pendente</p>
-        <button onclick="entregar(this)">Marcar como entregue</button>
-    </div>
+    <div class="conteudo">
+        <h2>Produtos cadastrados</h2>
 
-    <div class="pedido">
-        <h2>Pedido nº 02</h2>
-        <p><b>Aluno:</b> Maria</p>
-        <p><b>Produtos:</b> Mini-pizza e Suco de uva N 500 ml</p>
-        <p><b>Total:</b> R$ 9,50</p>
-        <p class="status">Status: Pendente</p>
-        <button onclick="entregar(this)">Marcar como entregue</button>
+        <button class="adicionar" onclick="adicionarProduto()">
+            + Adicionar produto
+        </button>
+
+        <div id="listaProdutos"></div>
     </div>
 
     <script>
-        function entregar(botao) {
-            var pedido = botao.parentElement;
-            pedido.querySelector(".status").innerHTML = "Status: Entregue";
-            botao.innerHTML = "Entregue";
-            botao.disabled = true;
+        var produtos = [
+            {nome: "Hambúrguer", preco: 7.00, categoria: "Esquentados"},
+            {nome: "Mini-pizza", preco: 5.00, categoria: "Esquentados"},
+            {nome: "Pão de queijo", preco: 3.00, categoria: "Esquentados"},
+
+            {nome: "Suco de laranja N 500 ml", preco: 4.50, categoria: "Gelados"},
+            {nome: "Sprite 500 ml", preco: 6.00, categoria: "Gelados"},
+            {nome: "Chá gelado de pêssego 500 ml", preco: 3.00, categoria: "Gelados"},
+            {nome: "H2O 500 ml", preco: 4.50, categoria: "Gelados"},
+            {nome: "Suco de uva N 500 ml", preco: 4.50, categoria: "Gelados"},
+            {nome: "Toddynho", preco: 1.00, categoria: "Gelados"},
+            {nome: "Gatorade", preco: 2.50, categoria: "Gelados"},
+            {nome: "Iogurte natural 350 ml", preco: 2.50, categoria: "Gelados"},
+
+            {nome: "Torcida", preco: 2.50, categoria: "Outros"},
+            {nome: "Trento", preco: 2.00, categoria: "Outros"},
+            {nome: "Chips", preco: 4.00, categoria: "Outros"},
+            {nome: "Pé de moleque", preco: 1.50, categoria: "Outros"},
+            {nome: "Paçoquinha", preco: 0.50, categoria: "Outros"}
+        ];
+
+        function mostrarProdutos() {
+            var lista = document.getElementById("listaProdutos");
+            lista.innerHTML = "";
+
+            for (var i = 0; i < produtos.length; i++) {
+                lista.innerHTML += `
+                    <div class="produto">
+                        <b>${produtos[i].nome}</b><br>
+                        Categoria: ${produtos[i].categoria}<br>
+                        Preço: R$ ${produtos[i].preco.toFixed(2).replace(".", ",")}<br>
+
+                        <button onclick="editarProduto(${i})">Editar</button>
+                        <button onclick="excluirProduto(${i})">Excluir</button>
+                    </div>
+                `;
+            }
         }
+
+        function adicionarProduto() {
+            var nome = prompt("Nome do produto:");
+            if (nome == null || nome == "") return;
+
+            var preco = prompt("Preço do produto:");
+            if (preco == null || preco == "") return;
+
+            var categoria = prompt("Categoria: Esquentados, Gelados ou Outros");
+            if (categoria == null || categoria == "") return;
+
+            preco = Number(preco.replace(",", "."));
+
+            if (isNaN(preco) || preco < 0) {
+                alert("Digite um preço válido.");
+                return;
+            }
+
+            produtos.push({
+                nome: nome,
+                preco: preco,
+                categoria: categoria
+            });
+
+            mostrarProdutos();
+        }
+
+        function editarProduto(i) {
+            var nome = prompt("Novo nome:", produtos[i].nome);
+            if (nome == null || nome == "") return;
+
+            var preco = prompt("Novo preço:", produtos[i].preco);
+            if (preco == null || preco == "") return;
+
+            preco = Number(preco.replace(",", "."));
+
+            if (isNaN(preco) || preco < 0) {
+                alert("Digite um preço válido.");
+                return;
+            }
+
+            produtos[i].nome = nome;
+            produtos[i].preco = preco;
+
+            mostrarProdutos();
+        }
+
+        function excluirProduto(i) {
+            if (confirm("Deseja excluir este produto?")) {
+                produtos.splice(i, 1);
+                mostrarProdutos();
+            }
+        }
+
+        mostrarProdutos();
     </script>
 
 </body>
