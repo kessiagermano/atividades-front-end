@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Vendas - CantiON</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: #3265a8;
+            color: #fff4c4;
+        }
+
+        header {
+            background-color: #07509a;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1, h2 {
+            font-family: Georgia;
+        }
+
+        .voltar {
+            color: #fff4c4;
+            text-decoration: none;
+            display: block;
+            margin: 20px;
+        }
+
+        .conteudo {
+            width: 90%;
+            margin: auto;
+        }
+
+        .resumo {
+            background-color: #fff4c4;
+            color: #07509a;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff4c4;
+            color: #07509a;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ccc;
+        }
+
+        th {
+            background-color: #07509a;
+            color: #fff4c4;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8edc5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Relatório de Vendas</h1>
+        <p>CantiON - Área do Administrador</p>
+    </header>
+
+    <a class="voltar" href="administrador.html">← Voltar</a>
+
+    <div class="conteudo">
+
+        <div class="resumo">
+            <h2>Resumo das vendas</h2>
+            <p>Quantidade de produtos vendidos: <b id="quantidade">0</b></p>
+            <p>Valor total arrecadado: <b id="total">R$ 0,00</b></p>
+        </div>
+
+        <h2>Produtos vendidos</h2>
+
+        <table>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Valor arrecadado</th>
+            </tr>
+
+            <tbody id="listaVendas"></tbody>
+        </table>
+
+    </div>
+
+    <script>
+        var vendas = [
+            {nome: "Hambúrguer", quantidade: 12, preco: 7.00},
+            {nome: "Mini-pizza", quantidade: 8, preco: 5.00},
+            {nome: "Pão de queijo", quantidade: 6, preco: 3.00},
+
+            {nome: "Suco de laranja N 500 ml", quantidade: 5, preco: 4.50},
+            {nome: "Sprite 500 ml", quantidade: 10, preco: 6.00},
+            {nome: "Chá gelado de pêssego 500 ml", quantidade: 4, preco: 3.00},
+            {nome: "H2O 500 ml", quantidade: 3, preco: 4.50},
+            {nome: "Suco de uva N 500 ml", quantidade: 7, preco: 4.50},
+            {nome: "Toddynho", quantidade: 9, preco: 1.00},
+            {nome: "Gatorade", quantidade: 5, preco: 2.50},
+            {nome: "Iogurte natural 350 ml", quantidade: 4, preco: 2.50},
+
+            {nome: "Torcida", quantidade: 6, preco: 2.50},
+            {nome: "Trento", quantidade: 8, preco: 2.00},
+            {nome: "Chips", quantidade: 5, preco: 4.00},
+            {nome: "Pé de moleque", quantidade: 3, preco: 1.50},
+            {nome: "Paçoquinha", quantidade: 10, preco: 0.50}
+        ];
+
+        var quantidadeTotal = 0;
+        var valorTotal = 0;
+        var lista = document.getElementById("listaVendas");
+
+        for (var i = 0; i < vendas.length; i++) {
+            var valor = vendas[i].quantidade * vendas[i].preco;
+
+            quantidadeTotal += vendas[i].quantidade;
+            valorTotal += valor;
+
+            lista.innerHTML += `
+                <tr>
+                    <td>${vendas[i].nome}</td>
+                    <td>${vendas[i].quantidade}</td>
+                    <td>R$ ${valor.toFixed(2).replace(".", ",")}</td>
+                </tr>
+            `;
+        }
+
+        document.getElementById("quantidade").innerHTML = quantidadeTotal;
+        document.getElementById("total").innerHTML =
+            "R$ " + valorTotal.toFixed(2).replace(".", ",");
+    </script>
+
+</body>
+</html>
