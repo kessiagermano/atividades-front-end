@@ -58,11 +58,11 @@
     </header>
 
     <main>
-        <a href="#cadastro-administrador" class="btn-cadastro">
+        <a onclick="onGoCardapio()" class="btn-cadastro">
             Administrador
         </a>
 
-        <a href="#cadastro-aluno" class="btn-cadastro">
+        <a  onclick="onGo()" class="btn-cadastro">
             Aluno
         </a>
     </main>
@@ -70,4 +70,16 @@
     <footer></footer>
 
 </body>
+
+<script>
+    function onGo(){
+        window.location.href = "cadastroaluno.html"
+    }
+
+    function onGoCardapio(){
+        window.location.href = "cadastroadm.html"
+    }
+</script>
+
+
 </html>

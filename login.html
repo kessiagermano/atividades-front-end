@@ -94,7 +94,7 @@
 
     <div class="container">
         <div class="header">LOGIN</div>
-        <form>
+        <div>
             <div class="form-group">
                 <label>GMAIL:</label>
                 <input type="email" name="gmail">
@@ -109,11 +109,17 @@
             <label class="esq-senha">esqueceu a senha?:</label>
     </div>
 
-    <button type="submit" class="btn-criar">ENTRAR</button>
-    </form>
+    <button onclick="onGo()" href="cardapio1.html" class="btn-criar">ENTRAR</button>
+</div>
     </div>
 
 </body>
+
+<script>
+    function onGo(){
+        window.location.href = "cardapio1.html"
+    }
+</script>
 
 </html>
 
