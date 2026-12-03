@@ -308,7 +308,7 @@
 
     <footer>
         <span id="total">R$0,00</span>
-        <button class="btn-enviar" onclick="enviarPedido()">Enviar</button>
+       <button onclick="finalizarCompra()">ENVIAR</button>
     </footer>
 
     <script>
@@ -331,5 +331,10 @@
         }
     </script>
 
+<script>
+    function finalizarCompra() {
+        window.location.href = "pagamento.html";
+    }
+</script>
 </body>
 </html>

@@ -82,7 +82,7 @@ background-color: #081a35;
 <body>
 
 <div class="container">
-<div class="header">CADASTRO ADMINISTRADOR</div>
+<div class="header">CADASTRO ALUNO</div>
 <form>
 <div class="form-group">
 <label>GMAIL:</label>
@@ -95,19 +95,30 @@ background-color: #081a35;
 </div>
 
 <div class="form-group">
-<label>NOME:</label>
+<label>CIDADE:</label>
 <input type="text" name="nome">
 </div>
 
 <div class="form-group">
-<label>TURMA:</label>
+<label>ESCOLA:</label>
 <input type="text" name="turma">
 </div>
 
-<button type="submit" class="btn-criar">CRIAR</button>
+ <button type="button" class="btn-criar" onclick="criarConta()">CRIAR</button>
 </form>
 </div>
 
+</form>
+</div>
+
+<script>
+    function criarConta() {
+        window.location.href = "cardapio.html";
+    }
+</script>
+
+</body>
+</html>
 </body>
 </html>
 

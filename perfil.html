@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #3265a8;
+            color: #fff4c4;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #07509a;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 55px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 35px;
+        }
+
+        main {
+            width: 70%;
+            margin: auto;
+            padding: 15px;
+        }
+
+        .usuario {
+            text-align: center;
+            margin: 15px 0 25px;
+        }
+
+        .foto {
+            background-color: #ddd;
+            color: #07509a;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+        }
+
+        .usuario h2 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            margin-top: 10px;
+        }
+
+        .usuario p {
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        .informacoes {
+            background-color: #07509a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .informacoes h2 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .informacoes p {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .opcao {
+            background-color: #07509a;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .opcao a {
+            color: #fff4c4;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .sair {
+            background-color: #07509a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 20px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 700px) {
+            main {
+                width: 100%;
+            }
+
+            header h1 {
+                font-size: 38px;
+            }
+
+            .usuario h2 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Meu Perfil</h1>
+    </header>
+
+    <nav>
+        <a href="cardapio.html">↩</a>
+        <a href="index.html">⌂</a>
+        <a href="pedido.html">🛒</a>
+    </nav>
+
+    <main>
+
+        <div class="usuario">
+
+            <div class="foto">●</div>
+
+            <h2>Nome do Aluno</h2>
+
+            <p>Aluno CantiON</p>
+
+        </div>
+
+        <div class="informacoes">
+
+            <h2>Dados do Aluno</h2>
+
+            <p>Nome:</p>
+
+            <p>E-mail:</p>
+
+            <p>Turma:</p>
+
+        </div>
+
+        <div class="opcao">
+            <a href="historico.html">🛍 Meus pedidos</a>
+        </div>
+
+        <div class="opcao">
+            <a href="historico.html">◷ Histórico de pedidos</a>
+        </div>
+
+        <center>
+            <button class="sair" onclick="sair()">
+                Sair da conta
+            </button>
+        </center>
+
+    </main>
+
+    <script>
+
+        function sair() {
+            alert("Você saiu da sua conta!");
+            window.location.href = "login.html";
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Administrador</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #3265a8;
+            color: #fff4c4;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #07509a;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 55px;
+        }
+
+        nav {
+            padding: 10px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 35px;
+        }
+
+        main {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .boas-vindas {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .boas-vindas h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .boas-vindas p {
+            font-size: 20px;
+            color: white;
+        }
+
+        .opcoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .opcao {
+            background-color: #07509a;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .opcao h3 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .opcao p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .opcao button {
+            background-color: #ffc400;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .sair {
+            display: block;
+            margin: 30px auto;
+            background-color: #07509a;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 650px) {
+            main {
+                width: 100%;
+            }
+
+            header h1 {
+                font-size: 38px;
+            }
+
+            .opcoes {
+                grid-template-columns: 1fr;
+            }
+
+            .boas-vindas h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CantiON</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">↩</a>
+    </nav>
+
+    <main>
+
+        <div class="boas-vindas">
+            <h2>Área do Administrador</h2>
+            <p>Bem-vindo ao painel administrativo!</p>
+        </div>
+
+        <div class="opcoes">
+
+            <div class="opcao">
+                <h3>Pedidos</h3>
+                <p>Visualizar e organizar os pedidos dos alunos.</p>
+                <button onclick="location.href='admpedidos.html'">
+                    Acessar
+                </button>
+            </div>
+
+            <div class="opcao">
+                <h3>Produtos</h3>
+                <p>Cadastrar, alterar e excluir produtos do cardápio.</p>
+                <button onclick="location.href='admprodutos.html'">
+                    Acessar
+                </button>
+            </div>
+
+            <div class="opcao">
+                <h3>Vendas</h3>
+                <p>Consultar os valores e as vendas realizadas.</p>
+                <button onclick="location.href='admvendas.html'">
+                    Acessar
+                </button>
+            </div>
+
+        </div>
+
+        <button class="sair" onclick="sair()">
+            Sair da conta
+        </button>
+
+    </main>
+
+    <script>
+        function sair() {
+            alert("Você saiu da conta!");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+</html>

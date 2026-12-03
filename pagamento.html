@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho / Finalizar Compra</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #3265a8;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid #8b35df;
+        }
+
+        header {
+            background-color: #07509a;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 58px;
+        }
+
+        main {
+            flex: 1;
+            position: relative;
+            padding: 10px;
+        }
+
+        .btn-voltar {
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .leitor {
+            position: absolute;
+            top: 5px;
+            right: 15px;
+            color: #6699ff;
+            font-size: 55px;
+        }
+
+        .produtos {
+            position: absolute;
+            top: 105px;
+            left: 4%;
+            width: 310px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 23px;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .preco {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .item button {
+            background: none;
+            border: 3px solid white;
+            border-radius: 50%;
+            color: white;
+            width: 28px;
+            height: 28px;
+            font-size: 23px;
+            line-height: 19px;
+            cursor: pointer;
+        }
+
+        .total {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 40px;
+            white-space: nowrap;
+        }
+
+        .pix {
+            position: absolute;
+            top: 60px;
+            left: 52.5%;
+            transform: translateX(-50%);
+            width: 320px;
+            text-align: center;
+        }
+
+        .pix img {
+            width: 320px;
+            height: 395px;
+            object-fit: fill;
+            border-radius: 18px;
+            background-color: white;
+        }
+
+        .status {
+            font-size: 40px;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .status span {
+            background-color: #20c52c;
+            color: white;
+            border-radius: 50%;
+            padding: 0px 5px;
+        }
+
+        .btn-confirmar {
+            background-color: #07509a;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 18px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        footer {
+            height: 60px;
+            background-color: #07509a;
+        }
+
+        @media (max-width: 750px) {
+            header h1 {
+                font-size: 34px;
+            }
+
+            main {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 65px;
+            }
+
+            .produtos {
+                position: static;
+                width: 90%;
+                margin-bottom: 30px;
+            }
+
+            .pix {
+                position: static;
+                transform: none;
+                width: 90%;
+            }
+
+            .pix img {
+                width: 100%;
+                height: auto;
+            }
+
+            .status {
+                font-size: 35px;
+            }
+
+            .total {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Carrinho/ Finalizar Compra</h1>
+    </header>
+
+    <main>
+
+        <button class="btn-voltar" onclick="history.back()">↩</button>
+
+        <div class="leitor">⛶</div>
+
+        <div class="produtos" id="produtos">
+
+            <div class="item" data-valor="7.00">
+                <span>Hambúrguer</span>
+                <div class="preco">
+                    <span>R$7,00</span>
+                    <button onclick="remover(this)">−</button>
+                </div>
+            </div>
+
+            <div class="item" data-valor="6.00">
+                <span>Sprite 500ml</span>
+                <div class="preco">
+                    <span>R$6,00</span>
+                    <button onclick="remover(this)">−</button>
+                </div>
+            </div>
+
+            <div class="total">
+                Total a pagar: <span id="total">R$13,00</span>
+            </div>
+
+        </div>
+
+        <div class="pix">
+
+            <img src="pix.png" alt="QR Code PIX">
+
+            <div class="status" id="status" style="display: none;">
+                Aprovado! <span>✔</span>
+            </div>
+
+            <button class="btn-confirmar" id="confirmar"
+                onclick="confirmarPagamento()">
+                Confirmar pagamento
+            </button>
+
+        </div>
+
+    </main>
+
+    <footer></footer>
+
+    <script>
+
+        function remover(botao) {
+
+            let item = botao.parentElement.parentElement;
+
+            item.remove();
+
+            atualizarTotal();
+
+        }
+
+        function atualizarTotal() {
+
+            let itens = document.querySelectorAll(".item");
+            let total = 0;
+
+            itens.forEach(function(item) {
+                total += Number(item.dataset.valor);
+            });
+
+            document.getElementById("total").innerText =
+                "R$" + total.toFixed(2).replace(".", ",");
+
+        }
+
+        function confirmarPagamento() {
+
+            document.getElementById("status").style.display = "block";
+
+            document.getElementById("confirmar").style.display = "none";
+
+        }
+
+    </script>
+
+</body>
+</html>
